@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { moviesService } from '@/services/movies.service';
-import { };
+import { bikeService } from '@/app/service/Bike.service';
+import { formatDate, getDayName } from '@/shared/lib/date';
 import { Bike } from '@/types/Bike'
 
 /**
@@ -15,46 +15,44 @@ import { Bike } from '@/types/Bike'
  * En Next 15/16 `params` es una PROMISE → hay que hacer `await params`,
  * y por eso la función tiene que ser `async`.
  */
-export default async function MovieDetailPage({
+export default async function Bikedetailpaige({
     params,
 }: {
-    params: Promise<{ movieId: string }>;
+    params: Promise<{ bikeId: string }>;
 }) {
     // Sacamos el id de la URL. Ej: en /movies/2 → movieId = "2"
-    const { movieId } = await params;
+    const { bikeId } = await params;
+}
 
-    let movie: Movie;
+    let bike: Bike;
     try {
         // GET /movies/:id → trae la película y sus screenings
-        movie = await moviesService.getById(movieId);
+        bike = await bikeService.getById(bikeId);
     } catch {
         // Si el id no existe (ej: /movies/400) el backend responde 404 → mostramos página 404
         notFound();
     }
 
     // ?? [] → si screenings viene undefined, usamos una lista vacía para que .map no falle
-    const screenings = movie.screenings ?? [];
+    const screenings = bike.stationId ?? [];
 
     return (
         <section className="space-y-6">
             {/* btn-ghost: botón sin fondo (DaisyUI) */}
             <Link href="/" className="btn btn-ghost btn-sm">
-                ← Back to movies
+                ← Back to map
             </Link>
 
             {/* Información de la película */}
             <div className="space-y-2">
-                <h1 className="text-3xl font-bold">{movie.title}</h1>
+                <h1 className="text-3xl font-bold">{bike.id}</h1>
                 <div className="flex flex-wrap gap-2">
-                    <span className="badge badge-primary">{movie.genre}</span>
-                    <span className="badge badge-ghost">{movie.duration} min</span>
-                </div>
-                <p className="text-base-content/70">{movie.description}</p>
-            </div>
+                    <span className="badge badge-primary">{bike.battery}</span>
+                    <span className="badge badge-ghost">{bike.type} min</span>
 
-            <h2 className="text-2xl font-semibold">Screenings</h2>
+            <h2 className="text-2xl font-semibold">Stations</h2>
 
-            {screenings.length === 0 && <p>This movie has no screenings yet.</p>}
+            {screenings.length === 0 && <p>algo</p>}
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {/* Mismo patrón que la página principal: lista → .map() → key única */}
@@ -84,3 +82,4 @@ export default async function MovieDetailPage({
         </section>
     );
 }
+
