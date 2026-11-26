@@ -1,11 +1,11 @@
-// connection(): función de Next 16 que obliga a que la página se genere en CADA visita.
+
 import { connection } from 'next/server';
 import { bikeService } from './service/Bike.service';
 import { Bike } from '@/types/Bike';
 
 export default async function HomePage() {
-    
-    await connection();
+    const data = await fetch("http://localhost:3001/stations")
+  
 
     // Variables para guardar el resultado o el error.
     let bike: Bike[] = [];
@@ -39,15 +39,11 @@ export default async function HomePage() {
               lg:grid-cols-3 → 3 columnas desde 1024px
             */}
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {/*
-                  .map() RECORRE LA LISTA y por cada película devuelve un <MovieCard>.
-                  No sabemos cuántas películas hay (3, 20...), map pinta las que existan.
-                  key={movie.id}: React exige una clave ÚNICA en listas para identificar cada elemento.
-                */}
                 {bike.map((bike) => (
                     <bikecard key={bike.id} BikeType={bike} />
                 ))}
             </div>
         </section>
     );
-}
+
+  }
