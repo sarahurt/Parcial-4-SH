@@ -1,5 +1,5 @@
 // Importamos la instancia de Axios centralizada y el tipo Bike.
-import { api } from '@/shared/lib/api'; 
+import { api } from '@/shared/lib/api';
 import { Bike } from '@/types/Bike';
 
 export const bikeService = {

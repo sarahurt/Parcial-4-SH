@@ -4,24 +4,24 @@ import { bikeService } from './service/Bike.service';
 import { Bike } from '@/types/Bike';
 
 export default async function HomePage() {
-    // Sin esto, Next podría generar la página una sola vez al hacer "build" y dejarla congelada.
+    
     await connection();
 
     // Variables para guardar el resultado o el error.
-    let movies: Movie[] = [];
+    let bike: Bike[] = [];
     let errorMessage: string | null = null; // string | null = puede ser texto o nada
 
     // try/catch: si el backend está apagado o falla, no se cae la página; mostramos un mensaje.
     try {
-        movies = await moviesService.getAll();
+        bike = await bikeService.getAll();
     } catch {
-        errorMessage = 'Could not load the movies. Is the backend running?';
+        errorMessage = 'No encontre bicis el back esta bien?';
     }
 
     return (
         <section className="space-y-6">
             {/* space-y-6: separa verticalmente los hijos 1.5rem */}
-            <h1 className="text-3xl font-bold">Movies</h1>
+            <h1 className="text-3xl font-bold">Bikes</h1>
 
             {/* RENDERIZADO CONDICIONAL con &&: solo se pinta si errorMessage tiene valor */}
             {errorMessage && (
@@ -30,7 +30,7 @@ export default async function HomePage() {
                 </div>
             )}
 
-            {!errorMessage && movies.length === 0 && <p>There are no movies available.</p>}
+            {!errorMessage && bike.length === 0 && <p>No hay bicis.</p>}
 
             {/*
               GRILLA RESPONSIVA (mobile-first):
@@ -44,8 +44,8 @@ export default async function HomePage() {
                   No sabemos cuántas películas hay (3, 20...), map pinta las que existan.
                   key={movie.id}: React exige una clave ÚNICA en listas para identificar cada elemento.
                 */}
-                {movies.map((movie) => (
-                    <MovieCard key={movie.id} movie={movie} />
+                {bike.map((bike) => (
+                    <bikecard key={bike.id} BikeType={bike} />
                 ))}
             </div>
         </section>
